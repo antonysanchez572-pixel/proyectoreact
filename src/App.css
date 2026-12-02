@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-blue: #0d6efd;
+  --primary-dark: #0a58ca;
+  --accent-indigo: #4f46e5;
+  --bg-page: #eef3fb;
+  --card-white: #ffffff;
+  --card-blue: #e7f0ff;
+  --card-blue-border: #b8d4ff;
+  --text-main: #0f172a;
+  --text-muted: #5b6b82;
+  --border-soft: #dde6f2;
+  --success-bg: #dcfce7;
+  --success-text: #15803d;
+  --inactive-bg: #e2e8f0;
+  --inactive-text: #475569;
+  --danger-btn: #dc3545;
+  --danger-btn-hover: #bb2d3b;
+  --radius-card: 1.05em;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top right, #e2ecff 0%, var(--bg-page) 45%, #e9eff8 100%);
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  padding-bottom: 3.5em;
+}
+
+/* Navbar con degradado y brillo suave */
+.navbar.bg-primary {
+  background: linear-gradient(120deg, #0b5ed7 0%, var(--primary-blue) 55%, #2563eb 100%) !important;
+  padding: 1em 0;
+  box-shadow: 0 0.35em 1.25em rgba(13, 110, 253, 0.25) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.2em;
+  letter-spacing: 0.02em;
+}
+
+/* Título principal */
+h2.mb-4 {
+  font-weight: 700;
+  font-size: 1.75em;
+  color: var(--text-main);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.4em;
+  margin-top: 0.4em;
+}
+
+h2.mb-4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.8em;
+  height: 0.26em;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-indigo));
+  border-radius: 2em;
+}
+
+/* Tarjetas: alternancia uniforme entre blanco y azul suave */
+.row > div:nth-child(odd) .card {
+  background-color: var(--card-white);
+  border: 1px solid var(--border-soft) !important;
+  border-top: 0.28em solid var(--primary-blue) !important;
+}
+
+.row > div:nth-child(even) .card {
+  background-color: var(--card-blue);
+  border: 1px solid var(--card-blue-border) !important;
+  border-top: 0.28em solid var(--accent-indigo) !important;
+}
+
+.card {
+  border-radius: var(--radius-card) !important;
+  box-shadow: 0 0.3em 0.9em rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+/* Efecto hover azul en todas las tarjetas */
+.row > div:nth-child(odd) .card:hover,
+.row > div:nth-child(even) .card:hover,
+.card:hover {
+  background-color: #dbeafe !important;
+  border-color: var(--primary-blue) !important;
+  border-top-color: var(--primary-dark) !important;
+  transform: translateY(-0.35em);
+  box-shadow: 0 0.9em 1.8em rgba(13, 110, 253, 0.18) !important;
+}
+
+.card-body {
+  padding: 1.35em;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 1.12em;
+  color: var(--text-main) !important;
+  margin-bottom: 0.3em;
+}
+
+.card-subtitle {
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--text-muted) !important;
+  line-height: 1.4;
+}
+
+.card hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(100, 116, 139, 0.28), transparent);
+  opacity: 1;
+  margin: 0.95em 0 1.1em;
+}
+
+/* Badges de estado estilizados */
+.badge {
+  padding: 0.48em 0.9em;
+  font-weight: 600;
+  font-size: 0.78em;
+  border-radius: 2em;
+  letter-spacing: 0.02em;
+}
+
+.badge.bg-success {
+  background-color: var(--success-bg) !important;
+  color: var(--success-text) !important;
+  border: 1px solid #86efac;
+}
+
+.badge.bg-secondary {
+  background-color: var(--inactive-bg) !important;
+  color: var(--inactive-text) !important;
+  border: 1px solid #cbd5e1;
+}
+
+/* Botones de acción: Editar azul y Eliminar rojo */
+.card .btn-sm {
+  border-radius: 0.6em;
+  font-weight: 600;
+  font-size: 0.8em;
+  padding: 0.38em 0.85em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.card .btn-sm:active {
+  transform: scale(0.96);
+}
+
+.card .btn-outline-warning {
+  background-color: var(--primary-blue) !important;
+  border-color: var(--primary-blue) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.2em 0.5em rgba(13, 110, 253, 0.25);
+}
+
+.card .btn-outline-warning:hover {
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.35em 0.75em rgba(10, 88, 202, 0.35);
+}
+
+.card .btn-outline-danger {
+  background-color: var(--danger-btn) !important;
+  border-color: var(--danger-btn) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.2em 0.5em rgba(220, 53, 69, 0.25);
+}
+
+.card .btn-outline-danger:hover {
+  background-color: var(--danger-btn-hover) !important;
+  border-color: var(--danger-btn-hover) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.35em 0.75em rgba(187, 45, 59, 0.35);
+}

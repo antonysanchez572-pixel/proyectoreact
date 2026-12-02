@@ -1,6 +1,7 @@
 // src/App.jsx
 import Navbar from './components/Navbar';
 import AlumnoCard from './components/AlumnoCard';
+import './App.css';
 function App() {
   return (
     <>
